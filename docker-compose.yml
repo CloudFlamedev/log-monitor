@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+
+  # PostgreSQL container
+  db:
+    image: postgres:16
+    container_name: logmonitor-db
+    environment:
+      POSTGRES_DB: logmonitor
+      POSTGRES_USER: loguser
+      POSTGRES_PASSWORD: logpass123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loguser -d logmonitor"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI app container
+  app:
+    build: .
+    container_name: logmonitor-app
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: logmonitor
+      DB_USER: loguser
+      DB_PASS: logpass123
+    volumes:
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

@@ -1,0 +1,12 @@
+2024-01-15 10:00:01 INFO  auth-service     Response time: 45ms
+2024-01-15 10:00:02 ERROR payment-service  Connection timeout after 5000ms
+2024-01-15 10:00:03 INFO  user-service     Response time: 120ms
+2024-01-15 10:00:04 ERROR auth-service     Database connection refused
+2024-01-15 10:00:05 WARN  payment-service  Response time: 850ms
+2024-01-15 10:00:06 INFO  user-service     Response time: 95ms
+2024-01-15 10:00:07 ERROR user-service     Null pointer exception in UserController
+2024-01-15 10:00:08 INFO  auth-service     Response time: 60ms
+2024-01-15 10:00:09 ERROR auth-service     SSL certificate expired
+2024-01-15 10:00:10 ERROR payment-service  Payment gateway timeout after 3000ms
+2024-01-15 10:00:11 ERROR user-service     Failed to fetch user profile
+EOF
